@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>菩提晨課</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="菩提晨課">
+<meta name="theme-color" content="#ecebe5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion, hushed: a morning lesson page, few hues, lots of air
+   IDEA   a temple morning-chant sheet (晨課本): one calm page, one line per duty
+   PICTURE moon halo, Guanyin's willow branch dripping pure water into a ripple; ripples = done today
+   COLOUR stone white ground, ink grey, bodhi-leaf green for done, temple gold for the halo
+   TYPE   Noto Serif TC for titles and the sutra line, Noto Sans TC for tasks
+   LAYOUT one column, max 560px; picture band on top (~30%), list right under it, add box pinned to the bottom */
+:root{color-scheme:light dark;--bg:light-dark(#ecebe5,#151917);--paper:light-dark(#f7f6f1,#1d2220);--ink:light-dark(#2a2e2b,#e6e4dc);--mute:light-dark(#6f736d,#9ea29a);--line:light-dark(#d6d4cb,#323a36);--leaf:light-dark(#4f6e4f,#8fb08a);--gold:light-dark(#a8853f,#c9a865);--halo:light-dark(#f4ecd9,#26291f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.bg{position:fixed;right:0;bottom:0;z-index:0;height:min(78vh,700px);aspect-ratio:3/5;transform:translateX(20%);pointer-events:none;opacity:.34;-webkit-mask-image:radial-gradient(ellipse 72% 50% at 66% 60%,#000 38%,transparent 100%);mask-image:radial-gradient(ellipse 72% 50% at 66% 60%,#000 38%,transparent 100%)}
+.bg img{width:100%;height:100%;object-fit:cover;object-position:center top;filter:saturate(.5) sepia(.12)}
+.bg[hidden]{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .bg{opacity:.16}}
+:root[data-theme=dark] .bg{opacity:.16}
+.serif{font-family:"Noto Serif TC","Songti TC",serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bg" id="bg" hidden aria-hidden="true"><img id="bgImg" alt=""></div>
+<div class="wrap">
+
+<style>
+.top{position:relative;height:clamp(200px,32vh,270px);margin:0 calc(-1 * max(16px,env(safe-area-inset-left)));padding-top:env(safe-area-inset-top)}
+.top svg{position:absolute;inset:0;width:100%;height:100%}
+.head{position:absolute;left:max(20px,env(safe-area-inset-left));bottom:18px;right:40%}
+.date{font-size:clamp(30px,8vw,40px);line-height:1.05;letter-spacing:-.01em;font-weight:600;margin:0}
+.week{color:var(--mute);font-size:15px;margin-top:6px}
+.count{position:absolute;right:max(20px,env(safe-area-inset-right));bottom:18px;text-align:right;color:var(--mute);font-size:14px;white-space:nowrap}
+.count b{display:block;font-family:"Noto Serif TC",serif;font-weight:600;font-size:26px;color:var(--leaf);line-height:1.1}
+.sutra{margin:4px 4px 18px;color:var(--mute);font-size:15px;letter-spacing:.06em;border-top:1px solid var(--line);padding-top:12px}
+.drip{animation:drip 3.6s ease-in infinite}
+@keyframes drip{0%{transform:translateY(0);opacity:0}15%{opacity:1}70%{transform:translateY(58px);opacity:1}75%,100%{transform:translateY(58px);opacity:0}}
+</style>
+<header class="top" aria-hidden="false">
+  <svg id="pic" viewBox="0 0 400 260" preserveAspectRatio="xMaxYMid meet" aria-hidden="true">
+    <defs>
+      <radialGradient id="hg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="var(--halo)"/><stop offset="1" stop-color="var(--bg)" stop-opacity="0"/></radialGradient>
+      <path id="lf" d="M0 0 C4 6 5 14 0 22 C-5 14 -4 6 0 0Z"/>
+    </defs>
+    <circle cx="300" cy="96" r="120" fill="url(#hg)"/>
+    <circle cx="300" cy="96" r="62" fill="none" stroke="var(--gold)" stroke-width="1" opacity=".55"/>
+    <circle cx="300" cy="96" r="70" fill="none" stroke="var(--gold)" stroke-width=".5" opacity=".3"/>
+    <path d="M232 -4 C262 20 286 44 296 92" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" opacity=".75"/>
+    <g id="leaves" fill="var(--leaf)"></g>
+    <g class="drip" style="transform-box:fill-box"><path d="M297 104 c-3 5 -4 8 -1 10 c3 2 6 -1 4 -5z" fill="var(--leaf)" opacity=".85"/></g>
+    <g id="ripples" fill="none" stroke="var(--leaf)"></g>
+  </svg>
+  <div class="head">
+    <h1 class="date serif" id="date">今日</h1>
+    <div class="week" id="week"></div>
+  </div>
+  <div class="count"><b id="cnt">0 / 0</b>今日完成</div>
+</header>
+<p class="sutra serif" id="sutra"></p>
+
+<style>
+main{flex:1}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line);min-height:56px}
+.ck{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--mute);background:transparent;display:grid;place-items:center;cursor:pointer;padding:0;color:transparent;transition:background .25s,border-color .25s}
+.ck:focus-visible,.del:focus-visible,.add button:focus-visible,.add input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+li.done .ck{background:var(--leaf);border-color:var(--leaf);color:var(--paper)}
+.tx{flex:1;font-size:17px;overflow-wrap:anywhere;cursor:text}
+li.done .tx{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--line)}
+.tag{display:block;font-size:13px;color:var(--gold);margin-top:2px}
+.del{flex:none;width:44px;height:44px;border:0;background:none;color:var(--mute);font-size:22px;cursor:pointer;opacity:.5;border-radius:8px}
+.del:hover{opacity:1}
+.sec{font-size:14px;color:var(--mute);margin:22px 4px 2px}
+.empty{text-align:center;color:var(--mute);padding:40px 10px;font-size:16px}
+.edit{flex:1;font:inherit;font-size:17px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+</style>
+<main>
+  <ul id="todo" aria-label="今日待辦"></ul>
+  <div class="sec" id="doneHd" hidden>今日已圓滿</div>
+  <ul id="done" aria-label="今日已完成"></ul>
+  <div class="empty serif" id="empty" hidden>心無罣礙。<br><span style="font-family:inherit;font-size:15px">在下方寫下今天想做的第一件事。</span></div>
+</main>
+
+<style>
+.foot{position:sticky;bottom:0;background:linear-gradient(transparent,color-mix(in srgb,var(--bg) 82%,transparent) 30%);padding:22px 0 max(12px,env(safe-area-inset-bottom))}
+.add{display:flex;gap:8px}
+.add input{flex:1;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:0 14px;height:50px}
+.add input::placeholder{color:var(--mute)}
+.add button{flex:none;height:50px;padding:0 20px;border:0;border-radius:12px;background:var(--leaf);color:var(--paper);font:inherit;font-size:16px;cursor:pointer}
+.sync{font-size:13px;line-height:1.4;color:var(--mute);text-align:center;margin-top:8px}
+.lnk{font:inherit;font-size:13px;color:var(--mute);background:none;border:0;padding:6px 4px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;cursor:pointer}
+.lnk:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+</style>
+<div class="foot">
+  <form class="add" id="addF" autocomplete="off">
+    <input id="newT" type="text" placeholder="今天要做的事…" aria-label="新增待辦" enterkeyhint="done" maxlength="200">
+    <button type="submit">加入</button>
+  </form>
+  <div class="sync">資料只存在這台裝置 · <button type="button" class="lnk" id="bgPick">設定底圖</button><button type="button" class="lnk" id="bgDel" hidden>移除底圖</button></div>
+  <input type="file" id="bgFile" accept="image/*" hidden>
+</div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const LS='bodhi-memo-v1';
+const SUTRA=['觀自在菩薩，行深般若波羅蜜多時','照見五蘊皆空，度一切苦厄','心無罣礙，無罣礙故，無有恐怖','色不異空，空不異色','不生不滅，不垢不淨，不增不減','遠離顛倒夢想，究竟涅槃','是大神咒，是大明咒，是無上咒'];
+const pad=n=>String(n).padStart(2,'0');
+const dayKey=(d=new Date())=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const daysBetween=(a,b)=>{const p=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};return Math.round((p(b)-p(a))/864e5)};
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+let tasks=[];let today=dayKey();let editing=null;
+
+function loadLocal(){try{return JSON.parse(localStorage.getItem(LS)||'[]')}catch(e){return[]}}
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(tasks))}catch(e){}}
+
+/* storage: this browser only (localStorage); nothing is sent to any server */
+function put(){saveLocal()}
+function drop(){saveLocal()}
+
+function header(){
+  const d=new Date();
+  $('date').textContent=(d.getMonth()+1)+' 月 '+d.getDate()+' 日';
+  $('week').textContent=new Intl.DateTimeFormat('zh-TW',{weekday:'long'}).format(d);
+  $('sutra').textContent=SUTRA[Math.floor(daysBetween('2026-01-01',today))%SUTRA.length];
+  const lv=$('leaves');let s=7,h='';const r=()=>(s=s*16807%2147483647)/2147483647;
+  for(let i=0;i<9;i++){const t=i/8,x=232+64*t+ (t*t*-8),y=-4+96*t*t+8*t,a=-30+r()*60;h+=`<use href="#lf" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(0)}) scale(${(0.9+r()*.5).toFixed(2)})" opacity="${(.55+r()*.4).toFixed(2)}"/>`}
+  lv.innerHTML=h;
+}
+
+function render(){
+  const open=tasks.filter(t=>!t.done).sort((a,b)=>a.created<b.created?-1:a.created>b.created?1:a.ts-b.ts);
+  const fin=tasks.filter(t=>t.done&&t.doneDate===today).sort((a,b)=>a.doneTs-b.doneTs);
+  const row=t=>{
+    const late=t.done?0:daysBetween(t.created,today);
+    const tag=late>0?`<span class="tag">延續第 ${late+1} 天</span>`:'';
+    const body=editing===t.id?`<input class="edit" data-e="${esc(t.id)}" value="${esc(t.text)}" maxlength="200" aria-label="修改內容">`:`<span class="tx" data-t="${esc(t.id)}">${esc(t.text)}${tag}</span>`;
+    return `<li class="${t.done?'done':''}"><button class="ck" data-c="${esc(t.id)}" aria-label="${t.done?'取消完成':'完成'}：${esc(t.text)}" aria-pressed="${t.done}"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>${body}<button class="del" data-d="${esc(t.id)}" aria-label="刪除：${esc(t.text)}">×</button></li>`;
+  };
+  $('todo').innerHTML=open.map(row).join('');
+  $('done').innerHTML=fin.map(row).join('');
+  $('doneHd').hidden=!fin.length;
+  $('empty').hidden=!!(open.length||fin.length);
+  const total=open.length+fin.length;
+  $('cnt').textContent=fin.length+' / '+total;
+  let rp='';for(let i=0;i<Math.min(fin.length,6);i++){const rx=10+i*9;rp+=`<ellipse cx="297" cy="178" rx="${rx}" ry="${(rx*.28).toFixed(1)}" stroke-width="${(1.2-i*.13).toFixed(2)}" opacity="${(.8-i*.11).toFixed(2)}"/>`}
+  if(!fin.length)rp='<ellipse cx="297" cy="178" rx="8" ry="2.2" stroke-width=".8" opacity=".35"/>';
+  $('ripples').innerHTML=rp;
+  const e=document.querySelector('.edit');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length)}
+}
+
+function find(id){return tasks.find(t=>t.id===id)}
+
+$('addF').addEventListener('submit',e=>{
+  e.preventDefault();const v=$('newT').value.trim();if(!v)return;
+  const t={id:newId(),text:v,created:today,ts:Date.now(),done:false,doneDate:null,doneTs:0};
+  tasks.push(t);put(t);$('newT').value='';render();
+});
+
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-c]'),d=e.target.closest('[data-d]'),t=e.target.closest('[data-t]');
+  if(c){const k=find(c.dataset.c);if(!k)return;k.done=!k.done;k.doneDate=k.done?today:null;k.doneTs=k.done?Date.now():0;put(k);render()}
+  else if(d){const id=d.dataset.d;tasks=tasks.filter(x=>x.id!==id);drop(id);render()}
+  else if(t){editing=t.dataset.t;render()}
+});
+function finishEdit(el,save){
+  const k=find(el.dataset.e);editing=null;
+  if(k&&save){const v=el.value.trim();if(v&&v!==k.text){k.text=v;put(k)}}
+  render();
+}
+document.addEventListener('keydown',e=>{const el=e.target.closest&&e.target.closest('.edit');if(!el)return;if(e.key==='Enter'){e.preventDefault();finishEdit(el,true)}if(e.key==='Escape')finishEdit(el,false)});
+document.addEventListener('focusout',e=>{const el=e.target.closest&&e.target.closest('.edit');if(el&&editing)finishEdit(el,true)});
+
+/* a new day: done items from yesterday drop away, open items stay */
+function tick(){const k=dayKey();if(k!==today){today=k;header();render()}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
+setInterval(tick,60000);
+
+/* personal background image: chosen from the device, resized, kept in localStorage only */
+const BG='bodhi-memo-bg';
+function showBg(src){$('bg').hidden=!src;$('bgDel').hidden=!src;$('bgPick').textContent=src?'更換底圖':'設定底圖';if(src)$('bgImg').src=src;else $('bgImg').removeAttribute('src')}
+$('bgPick').addEventListener('click',()=>$('bgFile').click());
+$('bgDel').addEventListener('click',()=>{try{localStorage.removeItem(BG)}catch(e){}showBg(null)});
+$('bgFile').addEventListener('change',e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  const url=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{
+    const k=Math.min(1,1100/im.naturalHeight),c=document.createElement('canvas');
+    c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);
+    const data=c.toDataURL('image/jpeg',.82);
+    try{localStorage.setItem(BG,data)}catch(err){alert('圖片太大，存不下，請換一張小一點的圖')}
+    showBg(data);
+  };
+  im.src=url;
+});
+let saved=null;try{saved=localStorage.getItem(BG)}catch(e){}
+showBg(saved);
+
+tasks=loadLocal();header();render();
+}
+</script>
+</body>
+</html>
